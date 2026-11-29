@@ -650,7 +650,7 @@ html[lang="zh-HK"] .see-all a { font-style: normal; font-weight: 700; }
     transform: none;
   }
 }
-/* Work Race Day and Product and Toy tiles: pin the still (and the matching hover film, if any) to the bottom of the 16:9 frame so the crop stays consistent. Other tiles are unchanged. */
+/* Work Race Day tile, and the Product and Toy still: pin to the bottom of the 16:9 frame. The Product and Toy hover film is centered. Other tiles are unchanged. */
 .page-work .tile-frame img.tile-img--bottom,
 .page-work .tile-frame video.tile-img--bottom {
   object-position: center bottom;
