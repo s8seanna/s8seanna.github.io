@@ -568,6 +568,52 @@ html[lang="zh-HK"] .intro-line {
 .see-all a:hover { color: var(--camel); }
 html[lang="zh-HK"] .see-all a { font-style: normal; font-weight: 700; }
 
+/* Mobile Home covers follow each media's aspect and are visually enlarged by 10% inside the native-ratio frame. The desktop pinned/clipped stack is unchanged. */
+@media (max-width: 899px) {
+  .feature {
+    height: auto;
+    min-height: 0;
+  }
+  .feature-pin {
+    position: static;
+    clip: auto;
+  }
+  .feature-frame {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+  }
+  .feature-media {
+    height: auto;
+    overflow: hidden;
+  }
+  .feature-media img,
+  .feature-media video {
+    width: 100%;
+    height: auto;
+    object-fit: unset;
+    transform: scale(1.1);
+    transform-origin: center center;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .feature:hover .feature-media img,
+    .feature:hover .feature-media video {
+      transform: scale(1.125);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .feature-media img,
+    .feature-media video,
+    .feature:hover .feature-media img,
+    .feature:hover .feature-media video {
+      transform: scale(1.1);
+    }
+  }
+}
+
 /* ---------- Work page ---------- */
 .page-head {
   padding: calc(var(--header-h) + 4.25rem) 0 2.75rem;
