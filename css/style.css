@@ -568,7 +568,7 @@ html[lang="zh-HK"] .intro-line {
 .see-all a:hover { color: var(--camel); }
 html[lang="zh-HK"] .see-all a { font-style: normal; font-weight: 700; }
 
-/* Mobile Home covers follow each media's aspect and are visually enlarged by 10% inside the native-ratio frame. The desktop pinned/clipped stack is unchanged. */
+/* Mobile Home covers follow each media's aspect and are visually enlarged by 10% inside the native-ratio frame. The scale is on .feature-media, not the video, so films can play. The desktop pinned/clipped stack is unchanged. */
 @media (max-width: 899px) {
   .feature {
     height: auto;
@@ -585,31 +585,42 @@ html[lang="zh-HK"] .see-all a { font-style: normal; font-weight: 700; }
     width: 100%;
     height: auto;
     min-height: 0;
+    overflow: hidden;
   }
   .feature-media {
     height: auto;
-    overflow: hidden;
+    transform: scale(1.1);
+    transform-origin: center center;
+    transition: transform 0.7s ease;
   }
   .feature-media img,
   .feature-media video {
     width: 100%;
     height: auto;
     object-fit: unset;
-    transform: scale(1.1);
-    transform-origin: center center;
+    transform: none;
+    transition: none;
+  }
+  .feature:hover .feature-media img,
+  .feature:hover .feature-media video {
+    transform: none;
   }
   @media (hover: hover) and (pointer: fine) {
-    .feature:hover .feature-media img,
-    .feature:hover .feature-media video {
+    .feature:hover .feature-media {
       transform: scale(1.125);
     }
   }
   @media (prefers-reduced-motion: reduce) {
+    .feature-media,
+    .feature:hover .feature-media {
+      transform: scale(1.1);
+      transition: none;
+    }
     .feature-media img,
     .feature-media video,
     .feature:hover .feature-media img,
     .feature:hover .feature-media video {
-      transform: scale(1.1);
+      transform: none;
     }
   }
 }
