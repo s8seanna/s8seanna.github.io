@@ -568,7 +568,8 @@ html[lang="zh-HK"] .intro-line {
 .see-all a:hover { color: var(--camel); }
 html[lang="zh-HK"] .see-all a { font-style: normal; font-weight: 700; }
 
-/* Mobile Home covers follow each media's aspect and are visually enlarged by 10% inside the native-ratio frame. The scale is on .feature-media, not the video, so films can play. The desktop pinned/clipped stack is unchanged. */
+/* Mobile Home covers follow each media's aspect and are visually enlarged by 10% inside the native-ratio frame.
+   Do not use transform (or filter/opacity compositing) on the video or any ancestor — iOS Safari can then freeze film frames. Crop by sizing the media to 110% inside an overflow-hidden, aspect-ratio box instead. The desktop pinned/clipped stack is unchanged. */
 @media (max-width: 899px) {
   .feature {
     height: auto;
@@ -589,15 +590,25 @@ html[lang="zh-HK"] .see-all a { font-style: normal; font-weight: 700; }
   }
   .feature-media {
     height: auto;
-    transform: scale(1.1);
-    transform-origin: center center;
-    transition: transform 0.7s ease;
+    overflow: hidden;
+    transform: none;
+    aspect-ratio: 16 / 9;
+  }
+  .feature-media:has(> [width="2048"][height="1376"]) {
+    aspect-ratio: 2048 / 1376;
+  }
+  .feature-media:has(> [width="1000"][height="662"]) {
+    aspect-ratio: 1000 / 662;
   }
   .feature-media img,
   .feature-media video {
-    width: 100%;
-    height: auto;
-    object-fit: unset;
+    position: absolute;
+    top: -5%;
+    left: -5%;
+    width: 110%;
+    height: 110%;
+    max-width: none;
+    object-fit: cover;
     transform: none;
     transition: none;
   }
@@ -606,21 +617,31 @@ html[lang="zh-HK"] .see-all a { font-style: normal; font-weight: 700; }
     transform: none;
   }
   @media (hover: hover) and (pointer: fine) {
-    .feature:hover .feature-media {
-      transform: scale(1.125);
+    .feature:hover .feature-media img,
+    .feature:hover .feature-media video {
+      top: -6.25%;
+      left: -6.25%;
+      width: 112.5%;
+      height: 112.5%;
+      transition: top 0.7s ease, left 0.7s ease, width 0.7s ease, height 0.7s ease;
     }
   }
   @media (prefers-reduced-motion: reduce) {
     .feature-media,
     .feature:hover .feature-media {
-      transform: scale(1.1);
+      transform: none;
       transition: none;
     }
     .feature-media img,
     .feature-media video,
     .feature:hover .feature-media img,
     .feature:hover .feature-media video {
+      top: -5%;
+      left: -5%;
+      width: 110%;
+      height: 110%;
       transform: none;
+      transition: none;
     }
   }
 }
